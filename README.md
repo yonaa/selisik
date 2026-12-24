@@ -1,0 +1,45 @@
+# Selisik
+
+Dari pertanyaan bisnis ke keputusan, dan setiap temuan punya bukti. Demo untuk holding fiktif dengan 27 perusahaan: https://yonaa.github.io/selisik/
+
+Semua perusahaan, orang, dan angka di sini rekaan. Yang Anda ubah hanya tersimpan di browser Anda.
+
+## Masalahnya
+
+Alat pembuat laporan biasanya mulai dari templat dan daftar sumber yang dicentang, lalu berakhir sebagai dokumen. Tidak jelas kalimat mana berasal dari bukti mana, dan tidak ada keputusan di ujungnya.
+
+    pertanyaan  ->  bukti  ->  temuan  ->  saran  ->  keputusan  ->  pantauan
+                      ^                                                 |
+                      +------------- dilihat lagi kalau lewat batas ----+
+
+## Halaman
+
+| Halaman | Menjawab |
+|---|---|
+| Mulai | Mau memutuskan apa, dan apa yang menunggu saya? Ada empat skenario terpandu |
+| Laporan | Apa sarannya, apa buktinya, dan apa yang belum diketahui? |
+| Tugas | Pertanyaan apa yang harus saya jawab? |
+| Bukti | Dari mana, seberapa dipercaya, dan dipakai di laporan mana? |
+| Relasi | Siapa terhubung dengan siapa? |
+| Pantauan | Keputusan mana yang harus dilihat lagi? |
+| Jenis laporan | Sepuluh jenis keputusan, lengkap dengan sumber yang disarankan |
+| Pengaturan | Seberapa dipercaya tiap sumber, dan siapa boleh apa? |
+
+## Cara menghitung
+
+- **Keyakinan:** kepercayaan sumber x kesegaran. Bukti kedua dari sumber yang sama dihitung 35 persen. Bukti yang bertentangan menurunkan hasilnya.
+- **Saran:** bersandar pada satu temuan utama. Kalau keyakinannya rendah, saran pindah ke pilihan yang lebih hati-hati.
+- **Penjelasan:** yang paling sedikit dibantah menang.
+
+Rumus ini belum diuji dengan keputusan nyata. Pakai sebagai petunjuk.
+
+## Batasnya
+
+- Aturan, bukan model AI. Pertanyaan dikenali dari kata kuncinya.
+- Bukti yang salah menghasilkan saran yang salah.
+- Hak akses hanya dijaga di browser, jadi belum aman untuk data asli.
+- Tidak ada halaman masuk.
+
+## Menjalankan
+
+`sh build.sh` membuat `demo/index.html`. Tes: `JSDOM_PATH=... node smoke.js`.
