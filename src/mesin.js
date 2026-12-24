@@ -1,16 +1,16 @@
 /* ---------- keadaan dan perhitungan ---------- */
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), sum = a => a.reduce((x, y) => x + y, 0);
-const nf = n => Number(n).toLocaleString('id-ID', { maximumFractionDigits: 1 }), KEY = 'selisik-v1';
-const FRESH = () => ({ as: 'maya', st: {}, put: {}, off: {}, tr: {}, tambah: [], kait: {}, isi: {}, pg: {}, ed: {}, lap: [], star: {}, fo: {}, fob: [], cat: {}, sd: {}, bts: {}, hak: HAK.map(h => [...h[2]]), log: [], sk: null });
+const nf = n => Number(n).toLocaleString('id-ID', { maximumFractionDigits: 1 }), KEY = 'selisik-v2';
+const FRESH = () => ({ as: 'maya', st: {}, put: {}, off: {}, tr: {}, tambah: [], kait: {}, isi: {}, pg: {}, ed: {}, lap: [], star: {}, fo: {}, fold: FOLDER.map((n, i) => ({ id: 'f' + i, n })), lipat: [], hps: [], ana: {}, tutup: 0, cat: {}, bts: {}, hak: HAK.map(h => [...h[2]]), log: [], sk: null });
 let S; try { S = { ...FRESH(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { S = FRESH(); } if (!org[S.as]) S.as = 'maya';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } };
-const U = { q: '', fst: '', fj: '', bq: '', bs: '', bd: '', nd: '', tg: 'saya', nq: '', nj: '', nc: '', nb: null };
+const PN0 = () => ['tindak', 'sumber'], U = { pn: PN0(), rw: {}, bf: '', star: 0, mn: 0, laci: 0, ub: '', kt: '', pq: '', ac: '', alat: 0, q: '', bq: '', bs: '', bd: '', nd: '', tg: 'saya', nq: '', nj: '', nc: '', nb: null };
 const RI = Object.keys(PERAN), me = () => org[S.as], boleh = k => !!S.hak[HAK.findIndex(h => h[0] === k)][RI.indexOf(me().role)], dis = k => boleh(k) ? '' : `disabled title="Peran ${PERAN[me().role]} tidak bisa ini"`;
 const kapan = d => d < 1 / 24 ? 'baru saja' : d < 1 ? Math.max(1, Math.round(d * 24)) + ' jam lalu' : d < 1.5 ? 'kemarin' : d < 60 ? Math.round(d) + ' hari lalu' : Math.round(d / 30) + ' bulan lalu', tgl = t => new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 const log = (a, t, l = '') => { S.log.unshift({ at: Date.now(), a, t, w: S.as, l }); S.log.length = Math.min(S.log.length, 300); save(); };
 const umurB = b => b.at ? (Date.now() - b.at) / DAY : b.days;
 
-const semuaL = () => [...S.lap, ...LAPORAN], cariL = id => semuaL().find(l => l.id === id), stL = l => S.st[l.id] || l.st, putL = l => S.put[l.id] === 0 ? null : S.put[l.id] || l.putus || null, foL = l => S.fo[l.id] ?? FOLDER[l.fo], pgG = (l, k) => S.pg[l.id + '.' + k] ?? l.gap[k][1];
+const semuaL = () => [...S.lap, ...LAPORAN].filter(l => !S.hps.includes(l.id)), cariL = id => semuaL().find(l => l.id === id), stL = l => S.st[l.id] || l.st, putL = l => S.put[l.id] === 0 ? null : S.put[l.id] || l.putus || null, foL = l => { const f = S.fo[l.id] ?? 'f' + l.fo; return S.fold.some(x => x.id === f) ? f : S.fold[0].id; }, pgG = (l, k) => S.pg[l.id + '.' + k] ?? l.gap[k][1];
 const semuaB = () => [...S.tambah, ...BUKTI], cariB = id => semuaB().find(b => b.id === id);
 /* laporan rahasia hanya untuk analis dan pimpinan; unit usaha melihat laporan perusahaannya dan yang memberinya tugas */
 const lihat = l => me().role === 'pengelola' ? !l.rahasia : me().role !== 'unit' || (!l.rahasia && (l.co === me().c || l.gap.some((g, k) => pgG(l, k) === S.as)));

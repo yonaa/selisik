@@ -14,16 +14,15 @@ Alat pembuat laporan biasanya mulai dari templat dan daftar sumber yang dicentan
 
 ## Halaman
 
+Bilah atas, ruang kerja di kiri, isi di tengah. Laporan terbagi dua: dokumennya, dan panel analisis di kanan.
+
 | Halaman | Menjawab |
 |---|---|
-| Mulai | Mau memutuskan apa, dan apa yang menunggu saya? Ada empat skenario terpandu |
+| Semua laporan | Mau memutuskan apa, dan laporan mana yang menunggu? |
 | Laporan | Apa sarannya, apa buktinya, dan apa yang belum diketahui? |
-| Tugas | Pertanyaan apa yang harus saya jawab? |
-| Bukti | Dari mana, seberapa dipercaya, dan dipakai di laporan mana? |
-| Relasi | Siapa terhubung dengan siapa? |
-| Pantauan | Keputusan mana yang harus dilihat lagi? |
-| Jenis laporan | Sepuluh jenis keputusan, lengkap dengan sumber yang disarankan |
-| Pengaturan | Seberapa dipercaya tiap sumber, dan siapa boleh apa? |
+| Laporan baru | Satu dialog. Jenis, sudut pandang, dan sumber terisi dari pertanyaannya |
+| Pustaka konten | Sepuluh jenis laporan, lengkap dengan sumber yang disarankan |
+| Menu | Tugas, bukti, peta relasi, pantauan, pengaturan, dan empat skenario terpandu |
 
 ## Cara menghitung
 
