@@ -42,3 +42,5 @@ Rumus ini belum diuji dengan keputusan nyata. Pakai sebagai petunjuk.
 ## Menjalankan
 
 `sh build.sh` membuat `demo/index.html`. Tes: `JSDOM_PATH=... node smoke.js`.
+
+Paragraf bebas: tekan **Ubah**, lalu **Tambah paragraf** di antara bagian laporan. Paragrafnya bertanda "Catatan penyusun", tidak memengaruhi saran atau keyakinan, dan ikut diunduh.

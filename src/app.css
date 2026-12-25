@@ -75,3 +75,6 @@ html #view,.compact #view{grid-row:2;grid-column:2;overflow-y:auto;min-height:0;
 
 #toast{overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:translate .2s cubic-bezier(.23,1,.32,1)}#toast.geser{cursor:grabbing;transition:none}#toast>i{position:absolute;inset:auto 0 0;height:3px;transform-origin:left;pointer-events:none}@starting-style{#toast:not([hidden]){translate:0 100%}}
 #toast>i{background:color-mix(in srgb,#f58020 85%,var(--canvas))}
+
+.cpn{padding:10px 14px;margin:4px 0;border-radius:10px;background:var(--raised)}.cpn p{white-space:pre-wrap;overflow-wrap:anywhere}.cpn .row{gap:2px}.cpn.ed .ghost:disabled{opacity:.35}.naik svg{transform:rotate(180deg)}
+.tpar{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:32px;padding:0 8px;background:none;border:0;border-radius:8px;color:var(--muted);font-size:14px;cursor:pointer}.tpar:hover{color:var(--accent);background:var(--asoft)}@media print{.tpar{display:none}}@media(pointer:coarse){.tpar{min-height:44px}}
