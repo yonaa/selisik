@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -72,7 +73,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
     if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -81,16 +82,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
   os.addEventListener('change', set);
+  addEventListener('ganti-bahasa', set);
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 4a10 10 0 1 0 0 20a10 10 0 1 0 0-20M21 21l8 8M9 14h10M14 9v10"></path></svg>Selisik</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M14 4a10 10 0 1 0 0 20a10 10 0 1 0 0-20M21 21l8 8M9 14h10M14 9v10"></path></svg>Selisik</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Putuskan dengan bukti, bukan firasat</h1>
   <p class="lead">Untuk perusahaan yang harus memilih pemasok, mitra, atau langkah berikutnya. Tulis satu pertanyaan, lihat buktinya, lalu putuskan.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2268" height="1418" alt="Laporan pemasok kemasan: saran, temuan dengan nomor bukti, dan panel keputusan"></picture>
 </div>
 <section class="w">
@@ -119,5 +121,19 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {"Selisik · dari pertanyaan ke keputusan, dengan bukti": "Selisik · from question to decision, with evidence", "Buka demo": "Open the demo", "Putuskan dengan bukti, bukan firasat": "Decide with evidence, not gut feeling", "Untuk perusahaan yang harus memilih pemasok, mitra, atau langkah berikutnya. Tulis satu pertanyaan, lihat buktinya, lalu putuskan.": "For companies that have to choose a supplier, a partner or a next step. Write one question, look at the evidence, then decide.", "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.", "Tiga hal yang membuat keputusan salah": "Three things that lead to wrong decisions", "Hubungan yang tersembunyi": "Hidden connections", "Dua penawar yang tampak bersaing ternyata memakai alamat dan rekening yang sama. Selisik menunjukkannya sebelum kontrak ditandatangani.": "Two bidders that seem to compete turn out to share an address and a bank account. Selisik shows this before the contract is signed.", "Berhenti di dugaan pertama": "Stopping at the first guess", "Beberapa penjelasan diuji sekaligus. Yang dicari adalah yang paling sedikit dibantah bukti.": "Several explanations are tested at once. The one to look for has the least evidence against it.", "Keputusan yang tidak pernah dilihat lagi": "Decisions nobody looks at again", "Setiap keputusan punya angka batas. Kalau angkanya lewat, laporannya muncul lagi.": "Every decision has a limit. When a number crosses it, the report comes back.", "Siapa melakukan apa": "Who does what", "Analis": "Analyst", "Menulis pertanyaan dan memeriksa buktinya.": "Writes the question and checks the evidence.", "Unit usaha": "Business unit", "Mengisi bukti yang masih kurang.": "Fills in the missing evidence.", "Pimpinan": "Decision maker", "Menguji sarannya, lalu memutuskan.": "Tests the suggestion, then decides.", "Coba ini di demo": "Try this in the demo", "Tekan Coba skenario, lalu Ambil keputusan": "Press Try a scenario, then Make a decision", "Anda dituntun empat langkah, sekitar dua menit.": "You are guided through four steps, in about two minutes.", "Matikan bukti di panel Detail sumber": "Switch off evidence in the Source details panel", "Lihat bagaimana keyakinan dan sarannya berubah.": "See how the confidence and the suggestion change.", "Tulis pertanyaan Anda sendiri di atas daftar laporan": "Write your own question above the report list", "Kalau buktinya kurang, Selisik mengatakannya.": "If there is not enough evidence, Selisik says so.", "Cocok untuk tim Anda?": "A fit for your team?", "Ini demo konsep. Jenis laporan, sumber, dan alur keputusannya bisa disesuaikan. Keyakinan dan saran di demo ini dihitung dengan aturan, bukan model AI. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The report types, sources and decision steps can be adapted. Confidence and suggestions in this demo are calculated with rules, not an AI model. If something interests you or does not fit, reply to the person who sent you this link.", "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The companies, people and all numbers on this page and in the demo are fictional.", "Laporan pemasok kemasan: saran, temuan dengan nomor bukti, dan panel keputusan": "Packaging supplier report: suggestion, findings with evidence numbers, and the decision panel", "Peta hubungan: dua pemasok terhubung lewat satu alamat dan satu rekening": "Connection map: two suppliers linked through one address and one bank account", "Laporan dengan panel Penjelasan yang diuji: bukti yang mendukung dan membantah": "Report with the Explanations tested panel: evidence for and against", "Halaman Pantauan dengan batas untuk setiap angka": "Monitoring page with a limit for every number"};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, p.querySelector('source'), i.alt]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, s, alt]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.getElementById('th').dataset.l = ''; dispatchEvent(new Event('ganti-bahasa'));
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

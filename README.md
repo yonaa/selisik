@@ -43,4 +43,6 @@ Rumus ini belum diuji dengan keputusan nyata. Pakai sebagai petunjuk.
 
 `sh build.sh` membuat `demo/index.html`. Tes: `JSDOM_PATH=... node smoke.js`.
 
+Dua bahasa: tombol EN / ID di atas, tersimpan di `tb-lang`. Aplikasi ditulis dalam bahasa Indonesia; `src/en.js` menerjemahkan saat teks tampil. `PLAYWRIGHT=<folder berisi playwright> node bahasa.mjs` gagal kalau ada teks yang belum diterjemahkan.
+
 Paragraf bebas: tekan **Ubah**, lalu **Tambah paragraf** di antara bagian laporan. Paragrafnya bertanda "Catatan penyusun", tidak memengaruhi saran atau keyakinan, dan ikut diunduh.

@@ -80,3 +80,7 @@ html #view,.compact #view{grid-row:2;grid-column:2;overflow-y:auto;min-height:0;
 .tpar{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:32px;padding:0 8px;background:none;border:0;border-radius:8px;color:var(--muted);font-size:14px;cursor:pointer}.tpar:hover{color:var(--accent);background:var(--asoft)}@media print{.tpar{display:none}}@media(pointer:coarse){.tpar{min-height:44px}}
 /* larger click and touch area, same look */
 .lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
+.bhs{flex:none}.bhs button{min-width:40px;padding:0 8px}.pop a.pst{display:none}
+/* ponsel: pustaka pindah ke Menu, dan hanya bahasa yang lain yang tampil, supaya bilah atas muat */
+@media(max-width:600px){.pop a.pst{display:flex}#top .pst0,#top [data-act=mn]>.ic{display:none}#top .logo,#top .ddw,#top .btn{flex:none}#top [data-act=mn] .bl{position:absolute;top:-7px;right:-5px}}
+@media(max-width:480px){#top .bhs{padding:0}#top .bhs button{min-width:34px;min-height:42px;padding:0 4px}#top .bhs button[aria-pressed=true]{display:none}}
